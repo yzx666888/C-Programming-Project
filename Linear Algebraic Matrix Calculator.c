@@ -297,7 +297,7 @@ double calculate_recursive_determinant(const Matrix* m, int size) {
     return det;
 }
 
-double determinant(const Matrix* m) {
+double determinant(const Matrix* m) { //檢查是否為方陣
 
     if (m->rows != m->cols) {
         printf("Error: Determinant can only be calculated for a square matrix.\n");
@@ -306,65 +306,65 @@ double determinant(const Matrix* m) {
     return calculate_recursive_determinant(m, m->rows);
 }
 
-Matrix* add_matrices(const Matrix* A, const Matrix* B) {
-    if (A->rows != B->rows || A->cols != B->cols) {
+Matrix* add_matrices(const Matrix* A, const Matrix* B) { //矩陣加法
+	if (A->rows != B->rows || A->cols != B->cols) { //檢查做加法的兩矩陣是否維度相同
         printf("Error: Matrices must have the same dimensions for addition.\n");
         return NULL;
     }
-    Matrix* C = create_matrix(A->rows, A->cols);
+	Matrix* C = create_matrix(A->rows, A->cols); //創建結果矩陣
     if (C == NULL) return NULL;
 
-    for (int i = 0; i < A->rows; i++) {
-        for (int j = 0; j < A->cols; j++) {
-            C->data[i][j] = A->data[i][j] + B->data[i][j];
+	for (int i = 0; i < A->rows; i++) { //雙重循環進行矩陣加法
+		for (int j = 0; j < A->cols; j++) {//對應元素相加
+			C->data[i][j] = A->data[i][j] + B->data[i][j];//將結果存入新矩陣
         }
     }
     return C;
 }
 
-Matrix* subtract_matrices(const Matrix* A, const Matrix* B) {
-    if (A->rows != B->rows || A->cols != B->cols) {
+Matrix* subtract_matrices(const Matrix* A, const Matrix* B) { //矩陣減法
+	if (A->rows != B->rows || A->cols != B->cols) {//檢查做減法的兩矩陣是否維度相同
         printf("Error: Matrices must have the same dimensions for subtraction.\n");
         return NULL;
     }
-    Matrix* C = create_matrix(A->rows, A->cols);
+	Matrix* C = create_matrix(A->rows, A->cols);//創建結果矩陣
     if (C == NULL) return NULL;
 
-    for (int i = 0; i < A->rows; i++) {
-        for (int j = 0; j < A->cols; j++) {
-            C->data[i][j] = A->data[i][j] - B->data[i][j];
+	for (int i = 0; i < A->rows; i++) {//雙重循環進行矩陣減法
+		for (int j = 0; j < A->cols; j++) {//對應元素相減
+			C->data[i][j] = A->data[i][j] - B->data[i][j];//將結果存入新矩陣
         }
     }
     return C;
 }
 
-Matrix* multiply_matrices(const Matrix* A, const Matrix* B) {
-    if (A->cols != B->rows) {
+Matrix* multiply_matrices(const Matrix* A, const Matrix* B) { //矩陣乘法
+	if (A->cols != B->rows) {//檢查矩陣乘法的維度條件
         printf("Error: Number of columns in A must equal number of rows in B for multiplication.\n");
         return NULL;
     }
-    Matrix* C = create_matrix(A->rows, B->cols);
+	Matrix* C = create_matrix(A->rows, B->cols);//創建結果矩陣
     if (C == NULL) return NULL;
 
-    for (int i = 0; i < A->rows; i++) {
-        for (int j = 0; j < B->cols; j++) {
-            double sum = 0;
-            for (int k = 0; k < A->cols; k++) {
-                sum += A->data[i][k] * B->data[k][j];
+	for (int i = 0; i < A->rows; i++) {//三重循環計算矩陣乘法
+		for (int j = 0; j < B->cols; j++) {//計算 C 的每個元素
+			double sum = 0;//初始化累加和
+			for (int k = 0; k < A->cols; k++) {//內層循環計算點積
+				sum += A->data[i][k] * B->data[k][j];//累加乘積
             }
-            C->data[i][j] = sum;
+			C->data[i][j] = sum;//將結果存入新矩陣
         }
     }
     return C;
 }
 
-Matrix* transpose_matrix(const Matrix* m) {
-    Matrix* T = create_matrix(m->cols, m->rows);
+Matrix* transpose_matrix(const Matrix* m) {//矩陣轉置
+	Matrix* T = create_matrix(m->cols, m->rows);//創建新矩陣用於存儲轉置後的矩陣
     if (T == NULL) return NULL;
 
-    for (int i = 0; i < m->rows; i++) {
-        for (int j = 0; j < m->cols; j++) {
-            T->data[j][i] = m->data[i][j];
+	for (int i = 0; i < m->rows; i++) { //雙重循環進行轉置操作
+		for (int j = 0; j < m->cols; j++) {//將行列互換
+			T->data[j][i] = m->data[i][j];//將原矩陣的第 i 行第 j 列元素賦值給轉置矩陣的第 j 行第 i 列
         }
     }
     return T;
